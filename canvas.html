@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Business Model Canvas — Padel Arena Floridablanca</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #F5F5F0;
+      color: #222222;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    .page-container {
+      max-width: 1440px;
+      margin: 0 auto;
+    }
+
+    /* ════════════════════════════════════
+       HEADER
+    ════════════════════════════════════ */
+    .site-header {
+      background: #FFFFFF;
+      border-bottom: 3px solid #1A3A5C;
+      padding: 18px 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .header-left {
+      flex: 1;
+    }
+
+    .header-left .header-title {
+      font-size: 22px;
+      font-weight: 800;
+      color: #1A3A5C;
+      line-height: 1.15;
+      letter-spacing: -0.01em;
+    }
+
+    .header-left .header-sub {
+      font-size: 12px;
+      color: #555555;
+      font-weight: 400;
+      margin-top: 4px;
+    }
+
+    .header-logo {
+      flex-shrink: 0;
+    }
+
+    .header-logo img {
+      height: 52px;
+      display: block;
+      opacity: 0.92;
+    }
+
+    .header-meta {
+      display: flex;
+      flex-shrink: 0;
+    }
+
+    .meta-box {
+      border: 1px solid #CCCCCC;
+      padding: 6px 10px;
+      min-width: 120px;
+      margin-left: -1px;
+    }
+
+    .meta-box:first-child {
+      margin-left: 0;
+    }
+
+    .meta-label {
+      font-size: 9px;
+      color: #999999;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-bottom: 3px;
+      font-weight: 400;
+    }
+
+    .meta-value {
+      font-size: 11px;
+      color: #1A3A5C;
+      font-weight: 600;
+    }
+
+    /* ════════════════════════════════════
+       CANVAS GRID
+    ════════════════════════════════════ */
+    .bmc-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      grid-template-rows: auto auto auto;
+      border: 3px solid #1A3A5C;
+    }
+
+    /* ── Block base ── */
+    .bmc-block {
+      position: relative;
+      background: #FFFFFF;
+      border-right: 2px solid #1A3A5C;
+      border-bottom: 2px solid #1A3A5C;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      min-height: 180px;
+    }
+
+    /* ── Grid placement ── */
+    .block-socios      { grid-column: 1;         grid-row: 1 / span 2; }
+    .block-actividades { grid-column: 2;         grid-row: 1; }
+    .block-valor       { grid-column: 3;         grid-row: 1 / span 2; }
+    .block-relaciones  { grid-column: 4;         grid-row: 1; }
+    .block-segmentos   { grid-column: 5;         grid-row: 1 / span 2; }
+    .block-recursos    { grid-column: 2;         grid-row: 2; }
+    .block-canales     { grid-column: 4;         grid-row: 2; }
+    .block-costos      { grid-column: 1 / span 2; grid-row: 3; }
+    .block-ingresos    { grid-column: 3 / span 3; grid-row: 3; }
+
+    /* Remove duplicate edge borders */
+    .block-segmentos                       { border-right: none; }
+    .block-costos, .block-ingresos         { border-bottom: none; }
+    .block-ingresos                        { border-right: none; }
+
+    /* ── Large faded icon (top-right, absolute) ── */
+    .block-icon {
+      position: absolute;
+      top: 10px;
+      right: 14px;
+      font-size: 26px;
+      line-height: 1;
+      opacity: 0.18;
+      pointer-events: none;
+      user-select: none;
+    }
+
+    /* ── Block title (top-left) ── */
+    .block-title {
+      padding: 14px 48px 0 16px; /* right pad avoids icon overlap */
+      font-size: 15px;
+      font-weight: 700;
+      color: #1A3A5C;
+      line-height: 1.25;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* ── Propuesta de Valor exceptions ── */
+    .block-valor .block-title { color: #1A6B3C; }
+    .block-valor .block-icon  { opacity: 0.22; }
+    .block-valor .item > span:last-child { font-weight: 500; }
+
+    /* ── Block content area ── */
+    .block-content {
+      padding: 10px 16px 14px 16px;
+      flex: 1;
+    }
+
+    /* ── Item rows ── */
+    .item {
+      display: flex;
+      align-items: flex-start;
+      gap: 7px;
+      margin-bottom: 6px;
+      font-size: 12.5px;
+      line-height: 1.7;
+      color: #222222;
+      font-weight: 400;
+    }
+
+    .item:last-child {
+      margin-bottom: 0;
+    }
+
+    /* 5×5 square bullet */
+    .sq {
+      width: 5px;
+      height: 5px;
+      background: #1A6B3C;
+      flex-shrink: 0;
+      display: block;
+      margin-top: 6px;
+    }
+
+    /* ── Total / Projection separator rows ── */
+    .item-total {
+      border-top: 1px solid #DDDDDD !important;
+      padding-top: 8px !important;
+      margin-top: 6px !important;
+      margin-bottom: 0 !important;
+    }
+
+    .item-total > span:last-child {
+      font-weight: 600;
+    }
+
+    /* ════════════════════════════════════
+       FOOTER
+    ════════════════════════════════════ */
+    .site-footer {
+      background: #FFFFFF;
+      border-top: 1px solid #CCCCCC;
+      padding: 10px 32px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .footer-credit {
+      font-size: 10px;
+      font-weight: 700;
+      color: #333333;
+    }
+
+    .footer-note {
+      font-size: 10px;
+      font-style: italic;
+      color: #777777;
+      margin-top: 2px;
+    }
+
+    .btn-print {
+      border: 1px solid #1A3A5C;
+      color: #1A3A5C;
+      background: #FFFFFF;
+      padding: 7px 18px;
+      font-size: 11px;
+      border-radius: 4px;
+      cursor: pointer;
+      font-family: 'Inter', sans-serif;
+      letter-spacing: 0.05em;
+      transition: background 0.15s, color 0.15s;
+    }
+
+    .btn-print:hover {
+      background: #1A3A5C;
+      color: #FFFFFF;
+    }
+
+    /* ════════════════════════════════════
+       RESPONSIVE — stack below 1024px
+    ════════════════════════════════════ */
+    @media (max-width: 1024px) {
+      .site-header {
+        flex-wrap: wrap;
+        gap: 16px;
+      }
+
+      .header-meta {
+        flex-wrap: wrap;
+        gap: 0;
+      }
+
+      .meta-box {
+        min-width: 100px;
+      }
+
+      .bmc-grid {
+        display: flex;
+        flex-direction: column;
+        border-width: 2px;
+      }
+
+      .bmc-block {
+        border-right: none;
+        border-bottom: 2px solid #1A3A5C;
+        min-height: unset;
+      }
+
+      .bmc-block:last-child {
+        border-bottom: none;
+      }
+
+      /* Remove edge-border overrides that conflict with mobile */
+      .block-segmentos { border-right: none; }
+      .block-costos    { border-bottom: 2px solid #1A3A5C; }
+      .block-ingresos  { border-right: none; border-bottom: none; }
+
+      /* Mobile order */
+      .block-valor      { order: 1; }
+      .block-segmentos  { order: 2; }
+      .block-socios     { order: 3; }
+      .block-actividades{ order: 4; }
+      .block-recursos   { order: 5; }
+      .block-relaciones { order: 6; }
+      .block-canales    { order: 7; }
+      .block-costos     { order: 8; }
+      .block-ingresos   { order: 9; }
+    }
+
+    @media (max-width: 640px) {
+      .site-header {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 14px 16px;
+      }
+      .header-meta {
+        width: 100%;
+      }
+      .meta-box {
+        flex: 1;
+        min-width: 0;
+      }
+    }
+
+    /* ════════════════════════════════════
+       PRINT
+    ════════════════════════════════════ */
+    @media print {
+      @page {
+        size: A3 landscape;
+        margin: 8mm;
+      }
+
+      body { background: #FFFFFF; }
+
+      .btn-print { display: none !important; }
+
+      .page-container { max-width: 100%; }
+
+      .bmc-grid {
+        display: grid !important;
+        grid-template-columns: repeat(5, 1fr) !important;
+        grid-template-rows: auto auto auto !important;
+      }
+
+      .block-socios      { grid-column: 1 !important;          grid-row: 1 / span 2 !important; order: unset !important; border-right: 2px solid #1A3A5C !important; border-bottom: 2px solid #1A3A5C !important; }
+      .block-actividades { grid-column: 2 !important;          grid-row: 1 !important;           order: unset !important; border-right: 2px solid #1A3A5C !important; border-bottom: 2px solid #1A3A5C !important; }
+      .block-valor       { grid-column: 3 !important;          grid-row: 1 / span 2 !important; order: unset !important; border-right: 2px solid #1A3A5C !important; border-bottom: 2px solid #1A3A5C !important; }
+      .block-relaciones  { grid-column: 4 !important;          grid-row: 1 !important;           order: unset !important; border-right: 2px solid #1A3A5C !important; border-bottom: 2px solid #1A3A5C !important; }
+      .block-segmentos   { grid-column: 5 !important;          grid-row: 1 / span 2 !important; order: unset !important; border-right: none !important;              border-bottom: 2px solid #1A3A5C !important; }
+      .block-recursos    { grid-column: 2 !important;          grid-row: 2 !important;           order: unset !important; border-right: 2px solid #1A3A5C !important; border-bottom: 2px solid #1A3A5C !important; }
+      .block-canales     { grid-column: 4 !important;          grid-row: 2 !important;           order: unset !important; border-right: 2px solid #1A3A5C !important; border-bottom: 2px solid #1A3A5C !important; }
+      .block-costos      { grid-column: 1 / span 2 !important; grid-row: 3 !important;           order: unset !important; border-right: 2px solid #1A3A5C !important; border-bottom: none !important; }
+      .block-ingresos    { grid-column: 3 / span 3 !important; grid-row: 3 !important;           order: unset !important; border-right: none !important;              border-bottom: none !important; }
+
+      .item { color: #000 !important; }
+      .block-title { color: #1A3A5C !important; }
+      .block-valor .block-title { color: #1A6B3C !important; }
+    }
+  </style>
+</head>
+<body>
+<div class="page-container">
+
+  <!-- ══════════════════════════════════ HEADER ══════════════════════════════════ -->
+  <header class="site-header">
+
+    <div class="header-left">
+      <div class="header-title">EL LIENZO DEL MODELO DE NEGOCIO</div>
+      <div class="header-sub">Padel Arena Floridablanca · Floridablanca, Santander · 2026</div>
+    </div>
+
+    <div class="header-logo">
+      <img src="images/logo.webp" height="52" alt="Padel Arena Floridablanca">
+    </div>
+
+    <div class="header-meta">
+      <div class="meta-box">
+        <div class="meta-label">Diseñado para:</div>
+        <div class="meta-value">Padel Arena Floridablanca</div>
+      </div>
+      <div class="meta-box">
+        <div class="meta-label">Diseñado por:</div>
+        <div class="meta-value">Equipo Fundador</div>
+      </div>
+      <div class="meta-box">
+        <div class="meta-label">Fecha:</div>
+        <div class="meta-value">2026</div>
+      </div>
+      <div class="meta-box">
+        <div class="meta-label">Versión:</div>
+        <div class="meta-value">1.0</div>
+      </div>
+    </div>
+
+  </header>
+
+  <!-- ══════════════════════════════════ CANVAS ══════════════════════════════════ -->
+  <div class="canvas-wrapper">
+    <div class="bmc-grid">
+
+      <!-- ── 1. SOCIOS CLAVE ── -->
+      <div class="bmc-block block-socios">
+        <span class="block-icon">🤝</span>
+        <div class="block-title">Socios Clave</div>
+        <div class="block-content">
+          <div class="item"><span class="sq"></span><span>Proveedores de infraestructura de canchas (estructura metálica, vidrio templado, moqueta sintética)</span></div>
+          <div class="item"><span class="sq"></span><span>Federación Colombiana de Pádel — afiliación y certificación de torneos</span></div>
+          <div class="item"><span class="sq"></span><span>Colegios y conjuntos residenciales de Floridablanca — convenios de clases y membresías grupales</span></div>
+          <div class="item"><span class="sq"></span><span>Empresas locales patrocinadoras — visibilidad en camisetas, canchas y redes sociales</span></div>
+          <div class="item"><span class="sq"></span><span>Instructores certificados externos para cobertura en horarios pico</span></div>
+        </div>
+      </div>
+
+      <!-- ── 2. ACTIVIDADES CLAVE ── -->
+      <div class="bmc-block block-actividades">
+        <span class="block-icon">⚙️</span>
+        <div class="block-title">Actividades Clave</div>
+        <div class="block-content">
+          <div class="item"><span class="sq"></span><span>Operación diaria de 3 canchas techadas (6:00 am – 10:00 pm)</span></div>
+          <div class="item"><span class="sq"></span><span>Clases grupales por nivel: iniciación, intermedio y avanzado</span></div>
+          <div class="item"><span class="sq"></span><span>Clases personalizadas con instructor certificado</span></div>
+          <div class="item"><span class="sq"></span><span>Organización de torneos mixtos mensuales (mínimo 2 por mes)</span></div>
+          <div class="item"><span class="sq"></span><span>Torneo Padres &amp; Hijos — primer sábado de cada mes</span></div>
+          <div class="item"><span class="sq"></span><span>Gestión de reservas en tiempo real y atención al cliente</span></div>
+          <div class="item"><span class="sq"></span><span>Marketing digital diario: Instagram, TikTok, WhatsApp</span></div>
+        </div>
+      </div>
+
+      <!-- ── 3. PROPUESTA DE VALOR ── -->
+      <div class="bmc-block block-valor">
+        <span class="block-icon">🎯</span>
+        <div class="block-title">Propuesta de Valor</div>
+        <div class="block-content">
+          <div class="item"><span class="sq"></span><span>Único club de pádel formal con canchas techadas en Floridablanca</span></div>
+          <div class="item"><span class="sq"></span><span>Torneo Padres &amp; Hijos: formato familiar único en toda la región</span></div>
+          <div class="item"><span class="sq"></span><span>Clases estructuradas desde nivel cero con instructores certificados</span></div>
+          <div class="item"><span class="sq"></span><span>Canchas techadas con iluminación LED — juego sin importar el clima</span></div>
+          <div class="item"><span class="sq"></span><span>Horarios amplios 6:00 am – 10:00 pm, todos los días</span></div>
+          <div class="item"><span class="sq"></span><span>Modelo de reservas online con disponibilidad en tiempo real</span></div>
+          <div class="item"><span class="sq"></span><span>Comunidad activa: ranking interno, grupos por nivel, newsletter mensual</span></div>
+        </div>
+      </div>
+
+      <!-- ── 4. RELACIONES CON CLIENTES ── -->
+      <div class="bmc-block block-relaciones">
+        <span class="block-icon">💬</span>
+        <div class="block-title">Relaciones con Clientes</div>
+        <div class="block-content">
+          <div class="item"><span class="sq"></span><span>Onboarding personalizado: evaluación de nivel + asignación a grupo</span></div>
+          <div class="item"><span class="sq"></span><span>Grupos de WhatsApp segmentados por nivel de juego</span></div>
+          <div class="item"><span class="sq"></span><span>Ranking interno de torneos actualizado mensualmente</span></div>
+          <div class="item"><span class="sq"></span><span>Newsletter mensual con calendario de torneos y novedades</span></div>
+          <div class="item"><span class="sq"></span><span>Programa de referidos: 1 hora gratis por cliente referido activo</span></div>
+          <div class="item"><span class="sq"></span><span>Reserva anticipada garantizada para miembros Premium (48 hrs)</span></div>
+        </div>
+      </div>
+
+      <!-- ── 5. SEGMENTOS DE CLIENTES ── -->
+      <div class="bmc-block block-segmentos">
+        <span class="block-icon">👥</span>
+        <div class="block-title">Segmentos de Clientes</div>
+        <div class="block-content">
+          <div class="item"><span class="sq"></span><span>45% — Adultos deportistas 30–55 años, estrato 3–5, Floridablanca y sur de Bucaramanga</span></div>
+          <div class="item"><span class="sq"></span><span>35% — Familias con hijos (7–17 años) — segmento Torneos Padres &amp; Hijos</span></div>
+          <div class="item"><span class="sq"></span><span>20% — Jóvenes universitarios y adultos 18–29 años, sensibles al precio</span></div>
+          <div class="item"><span class="sq"></span><span>Zona de influencia: Floridablanca, Piedecuesta, sur de Bucaramanga</span></div>
+        </div>
+      </div>
+
+      <!-- ── 6. RECURSOS CLAVE ── -->
+      <div class="bmc-block block-recursos">
+        <span class="block-icon">🏗️</span>
+        <div class="block-title">Recursos Clave</div>
+        <div class="block-content">
+          <div class="item"><span class="sq"></span><span>3 canchas de pádel reglamentarias techadas (estructura metálica, vidrio templado, moqueta sintética)</span></div>
+          <div class="item"><span class="sq"></span><span>Iluminación LED de alta potencia (mínimo 500 lux por cancha)</span></div>
+          <div class="item"><span class="sq"></span><span>2 instructores certificados en pádel (1 tiempo completo + 1 parcial)</span></div>
+          <div class="item"><span class="sq"></span><span>Sistema de reservas online (Playtomic o similar)</span></div>
+          <div class="item"><span class="sq"></span><span>Vestuarios, recepción y zona de descanso</span></div>
+          <div class="item"><span class="sq"></span><span>Identidad de marca, perfil digital activo y comunidad construida</span></div>
+          <div class="item"><span class="sq"></span><span>Capital inicial: $125,000,000 – $180,000,000 COP</span></div>
+        </div>
+      </div>
+
+      <!-- ── 7. CANALES ── -->
+      <div class="bmc-block block-canales">
+        <span class="block-icon">📣</span>
+        <div class="block-title">Canales</div>
+        <div class="block-content">
+          <div class="item"><span class="sq"></span><span>Instagram y TikTok — contenido diario: partidos, clases, torneos, tips</span></div>
+          <div class="item"><span class="sq"></span><span>WhatsApp Business — reservas, atención al cliente, comunidades por nivel</span></div>
+          <div class="item"><span class="sq"></span><span>Google My Business — posicionamiento en búsquedas locales</span></div>
+          <div class="item"><span class="sq"></span><span>Voz a voz y programa de referidos — canal de menor costo y mayor retención</span></div>
+          <div class="item"><span class="sq"></span><span>Volanteo físico en colegios y conjuntos residenciales de Floridablanca</span></div>
+          <div class="item"><span class="sq"></span><span>Meta Ads — pauta segmentada adultos 25–55 años, zona Floridablanca</span></div>
+        </div>
+      </div>
+
+      <!-- ── 8. ESTRUCTURA DE COSTOS ── -->
+      <div class="bmc-block block-costos">
+        <span class="block-icon">💰</span>
+        <div class="block-title">Estructura de Costos</div>
+        <div class="block-content">
+          <div class="item"><span class="sq"></span><span>Arrendamiento del local: $5,000,000 / mes</span></div>
+          <div class="item"><span class="sq"></span><span>Salario Director/Administrador + prestaciones (52.37%): $3,130,000 / mes</span></div>
+          <div class="item"><span class="sq"></span><span>Salario Instructor 1 tiempo completo + prestaciones: $3,434,000 / mes</span></div>
+          <div class="item"><span class="sq"></span><span>Instructor 2 tiempo parcial (~60 hrs/mes × $30,000): $1,800,000 / mes</span></div>
+          <div class="item"><span class="sq"></span><span>Auxiliar recepción/aseo + prestaciones: $1,981,000 / mes</span></div>
+          <div class="item"><span class="sq"></span><span>Servicios públicos (energía, agua, internet): $1,200,000 / mes</span></div>
+          <div class="item"><span class="sq"></span><span>Marketing digital (Meta Ads + contenido): $800,000 / mes</span></div>
+          <div class="item"><span class="sq"></span><span>Plataforma de reservas + software: $250,000 / mes</span></div>
+          <div class="item"><span class="sq"></span><span>Mantenimiento de canchas y reposición de materiales: $400,000 / mes</span></div>
+          <div class="item"><span class="sq"></span><span>Premios y logística de torneos: $700,000 / mes</span></div>
+          <div class="item item-total"><span class="sq"></span><span>TOTAL COSTOS FIJOS: ~$18,695,000 / mes</span></div>
+        </div>
+      </div>
+
+      <!-- ── 9. FUENTES DE INGRESOS ── -->
+      <div class="bmc-block block-ingresos">
+        <span class="block-icon">📈</span>
+        <div class="block-title">Fuentes de Ingresos</div>
+        <div class="block-content">
+          <div class="item"><span class="sq"></span><span>Alquiler libre de cancha — valle: $35,000/hr · pico: $50,000/hr</span></div>
+          <div class="item"><span class="sq"></span><span>Membresía Básica: $180,000/mes — 4 reservas garantizadas + 10% descuento alquiler</span></div>
+          <div class="item"><span class="sq"></span><span>Membresía Estándar: $270,000/mes — 8 reservas + 1 clase grupal semanal</span></div>
+          <div class="item"><span class="sq"></span><span>Membresía Premium: $380,000/mes — reservas ilimitadas entre semana + 2 clases grupales/semana + prioridad fines de semana</span></div>
+          <div class="item"><span class="sq"></span><span>Torneos internos por nivel: $60,000/pareja</span></div>
+          <div class="item"><span class="sq"></span><span>Torneo Padres &amp; Hijos y torneos especiales: $90,000–$120,000/pareja</span></div>
+          <div class="item"><span class="sq"></span><span>Clases personalizadas: $70,000/hora · paquete 4 clases y paquete 8 clases con descuento</span></div>
+          <div class="item item-total"><span class="sq"></span><span>Proyección ingresos mes 7–9 (escenario base): ~$42,130,000/mes</span></div>
+          <div class="item item-total"><span class="sq"></span><span>Proyección ingresos año 1 (escenario conservador): ~$505,560,000 COP</span></div>
+        </div>
+      </div>
+
+    </div><!-- /bmc-grid -->
+  </div><!-- /canvas-wrapper -->
+
+  <!-- ══════════════════════════════════ FOOTER ══════════════════════════════════ -->
+  <footer class="site-footer">
+    <div>
+      <div class="footer-credit">DISEÑADO POR: Padel Arena Floridablanca</div>
+      <div class="footer-note">Basado en el modelo de Alexander Osterwalder &amp; Yves Pigneur</div>
+    </div>
+    <button class="btn-print" onclick="window.print()">🖨️ Imprimir / Exportar PDF</button>
+  </footer>
+
+</div><!-- /page-container -->
+</body>
+</html>
